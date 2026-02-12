@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard">
+    <h2>Dashboard</h2>
+    <p>Here is your recent stress prediction history.</p>
+
+    {% if history %}
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Date & Time</th>
+                <th>Sleep (hrs)</th>
+                <th>Study (hrs)</th>
+                <th>Screen (hrs)</th>
+                <th>Exercise</th>
+                <th>Water (L)</th>
+                <th>Mood</th>
+                <th>Stress Level</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in history %}
+            <tr>
+                <td>{{ row['created_at'] }}</td>
+                <td>{{ row['sleep_hours'] }}</td>
+                <td>{{ row['study_hours'] }}</td>
+                <td>{{ row['screen_time'] }}</td>
+                <td>{{ 'Yes' if row['exercise'] == 1 else 'No' }}</td>
+                <td>{{ row['water_intake'] }}</td>
+                <td>{{ row['mood_level'] }}</td>
+                <td>{{ row['stress_label'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No predictions yet. <a href="{{ url_for('predict') }}">Make your first prediction</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}

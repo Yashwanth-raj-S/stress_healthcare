@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="result-card">
+    <h2>Your Stress Result</h2>
+
+    <div class="meter-container">
+        <p>Predicted Stress Level: <strong>{{ stress_label }}</strong></p>
+        <div class="meter">
+            {% set level_class = 'low' %}
+            {% if stress_label == 'Low' %}
+                {% set level_class = 'low' %}
+            {% elif stress_label == 'Medium' %}
+                {% set level_class = 'medium' %}
+            {% else %}
+                {% set level_class = 'high' %}
+            {% endif %}
+            <div class="meter-fill level-{{ level_class }}"></div>
+        </div>
+    </div>
+
+    <div class="result-details">
+        <h3>Your Inputs</h3>
+        <ul>
+            <li>Sleep hours: {{ sleep_hours }}</li>
+            <li>Study hours: {{ study_hours }}</li>
+            <li>Screen time: {{ screen_time }}</li>
+            <li>Exercise: {{ exercise }}</li>
+            <li>Water intake: {{ water_intake }} L</li>
+            <li>Mood level: {{ mood_level }}</li>
+        </ul>
+    </div>
+
+    <div class="suggestions">
+        <h3>Suggestions</h3>
+        <ul>
+            {% for s in suggestions %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <p class="disclaimer">
+        This is an AI-based wellness suggestion, not medical advice.
+        Please consult a healthcare professional for serious concerns.
+    </p>
+
+    <a href="{{ url_for('predict') }}" class="btn-secondary">Try Again</a>
+    <a href="{{ url_for('dashboard') }}" class="btn-link">Back to Dashboard</a>
+</section>
+{% endblock %}
